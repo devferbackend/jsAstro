@@ -1,0 +1,48 @@
+---
+titulo: Operadores y condicionales
+descripcion: Hacer cálculos, comparar valores y que el programa tome decisiones con if y else.
+orden: 2
+nivel: básico
+---
+
+Hasta ahora el programa solo guardaba datos. Ahora va a **decidir**.
+
+## Operadores
+
+<Ejemplo src="02-operadores.js" titulo="operadores.js" />
+
+<Nota tipo="cuidado">
+  `==` compara solo el valor y hace conversiones raras a tus espaldas. `===`
+  compara valor **y** tipo. Usa siempre `===` y `!==`; te ahorrarás horas de
+  depuración.
+</Nota>
+
+## Tomar decisiones con if
+
+<Ejemplo src="02-condicionales.js" titulo="condicionales.js" />
+
+## Valores "falsy"
+
+Dentro de un `if`, JavaScript convierte lo que le des a `true` o `false`. Estos
+seis valores se consideran **falsos**:
+
+```js
+false
+0
+''        // texto vacío
+null
+undefined
+NaN       // "not a number"
+```
+
+Todo lo demás es verdadero. Incluso `'0'` (el texto cero) o `[]` (array vacío).
+
+<Reto titulo="Clasificador de temperatura">
+  Crea `temperatura.js` con una constante `grados`. Imprime:
+
+  - `Hace frío` si es menor que 15
+  - `Se está bien` si está entre 15 y 25
+  - `Hace calor` si es mayor que 25
+
+  Prueba cambiando el valor de `grados` y volviendo a ejecutar `node temperatura.js`.
+</Reto>

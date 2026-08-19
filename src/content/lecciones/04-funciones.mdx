@@ -1,0 +1,39 @@
+---
+titulo: Funciones
+descripcion: Agrupar código con nombre para reutilizarlo, con parámetros y valores de retorno.
+orden: 4
+nivel: básico
+---
+
+Una función es una **receta con nombre**: le das ingredientes (parámetros) y te
+devuelve un resultado (`return`).
+
+## Declarar y llamar funciones
+
+<Ejemplo src="04-funciones.js" titulo="funciones.js" />
+
+<Nota>
+  `return` hace dos cosas: devuelve el valor **y** termina la función ahí mismo.
+  Cualquier línea después de un `return` ejecutado no se ejecuta.
+</Nota>
+
+## Funciones flecha
+
+<Ejemplo src="04-flecha.js" titulo="flecha.js" />
+
+Las verás por todas partes en el JavaScript moderno, sobre todo dentro de `map`
+y `filter` (lección siguiente).
+
+<Nota tipo="truco">
+  Una función debería hacer **una sola cosa** y su nombre debería decir cuál.
+  `calcularTotal`, `esMayorDeEdad`, `formatearFecha`. Si al nombrarla necesitas
+  un "y" (`guardarYEnviar`), probablemente son dos funciones.
+</Nota>
+
+<Reto titulo="Calculadora de propinas">
+  Escribe una función `calcularPropina(cuenta, porcentaje)` que devuelva cuánto
+  hay que dejar de propina. Que `porcentaje` valga `10` por defecto.
+
+  Después escribe `totalAPagar(cuenta, porcentaje)` que **use** la anterior y
+  devuelva el total. Imprime el resultado para una cuenta de 45 €.
+</Reto>

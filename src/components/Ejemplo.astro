@@ -1,0 +1,130 @@
+---
+import { Code } from 'astro:components';
+import { ejecutarEjemplo } from '../lib/ejecutar';
+
+interface Props {
+  /** Nombre del archivo dentro de src/ejemplos/ — ej: "01-variables.js" */
+  src: string;
+  /** Título opcional que aparece en la cabecera del bloque */
+  titulo?: string;
+  /** Pon `ejecutar={false}` para mostrar el código sin correrlo */
+  ejecutar?: boolean;
+}
+
+const { src, titulo, ejecutar = true } = Astro.props;
+const { codigo, salida, huboError } = ejecutarEjemplo(src, ejecutar);
+---
+
+<figure class="ejemplo">
+  <figcaption class="ejemplo__cabecera">
+    <span class="ejemplo__archivo">{titulo ?? src}</span>
+    <span class="ejemplo__etiqueta">JavaScript</span>
+  </figcaption>
+
+  <div class="ejemplo__codigo">
+    <Code code={codigo} lang="js" theme="github-dark-default" wrap />
+  </div>
+
+  {
+    ejecutar && (
+      <div class:list={['ejemplo__consola', huboError && 'ejemplo__consola--error']}>
+        <div class="ejemplo__consola-cabecera">
+          <span class="ejemplo__punto" aria-hidden="true" />
+          {huboError ? 'Error al ejecutar' : 'Salida en consola'}
+        </div>
+        <pre class="ejemplo__salida"><code>{salida || '(sin salida)'}</code></pre>
+      </div>
+    )
+  }
+</figure>
+
+<style>
+  .ejemplo {
+    margin: 2rem 0;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--fondo-codigo);
+  }
+
+  .ejemplo__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    background: var(--fondo-suave);
+    border-bottom: 1px solid var(--borde);
+    font-family: var(--fuente-mono);
+    font-size: 0.8rem;
+  }
+
+  .ejemplo__archivo {
+    color: var(--texto);
+    font-weight: 600;
+  }
+
+  .ejemplo__etiqueta {
+    color: var(--acento);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .ejemplo__codigo :global(pre) {
+    margin: 0;
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    background: var(--fondo-codigo) !important;
+  }
+
+  .ejemplo__consola {
+    border-top: 1px solid var(--borde);
+    background: var(--fondo-consola);
+  }
+
+  .ejemplo__consola-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-family: var(--fuente-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--texto-tenue);
+  }
+
+  .ejemplo__punto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--verde);
+  }
+
+  .ejemplo__consola--error .ejemplo__punto {
+    background: var(--rojo);
+  }
+
+  .ejemplo__consola--error .ejemplo__consola-cabecera {
+    color: var(--rojo);
+  }
+
+  .ejemplo__salida {
+    margin: 0;
+    padding: 0 1rem 1rem;
+    overflow-x: auto;
+    font-family: var(--fuente-mono);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--texto);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .ejemplo__consola--error .ejemplo__salida {
+    color: var(--rojo-claro);
+  }
+</style>

@@ -1,0 +1,158 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+}
+
+const { titulo, descripcion = 'Aprende las bases de JavaScript con ejemplos reales que se ejecutan de verdad.' } =
+  Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const enlaces = [
+  { href: base, texto: 'Inicio' },
+  { href: `${base.replace(/\/$/, '')}/lecciones`, texto: 'Lecciones' },
+];
+const rutaActual = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    <link rel="sitemap" href={`${base.replace(/\/$/, '')}/sitemap-index.xml`} />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23f7df1e'/><text y='74' x='50' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='58'>JS</text></svg>"
+    />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor cabecera__interior">
+        <a class="marca" href={base}>
+          <span class="marca__logo">JS</span>
+          <span class="marca__texto">Bases de JavaScript</span>
+        </a>
+        <nav aria-label="Principal">
+          {
+            enlaces.map((e) => (
+              <a
+                href={e.href}
+                class:list={[
+                  'nav__enlace',
+                  rutaActual === e.href.replace(/\/$/, '') && 'nav__enlace--activo',
+                ]}
+              >
+                {e.texto}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <slot />
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">
+        <p>
+          Hecho con <a href="https://astro.build">Astro</a>. Cada ejemplo de este
+          sitio se ejecuta de verdad con Node durante el build.
+        </p>
+      </div>
+    </footer>
+
+    <style>
+      .cabecera {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: color-mix(in srgb, var(--fondo) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--borde);
+      }
+
+      .cabecera__interior {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        height: 60px;
+      }
+
+      .marca {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: var(--texto);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .marca__logo {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        background: var(--acento);
+        color: #0b0e14;
+        font-family: var(--fuente-mono);
+        font-size: 0.8rem;
+        font-weight: 800;
+      }
+
+      .marca__texto {
+        font-size: 0.98rem;
+      }
+
+      nav {
+        display: flex;
+        gap: 1.2rem;
+      }
+
+      .nav__enlace {
+        color: var(--texto-tenue);
+        font-size: 0.92rem;
+        text-decoration: none;
+      }
+
+      .nav__enlace:hover {
+        color: var(--texto);
+        text-decoration: none;
+      }
+
+      .nav__enlace--activo {
+        color: var(--acento);
+      }
+
+      main {
+        min-height: 70vh;
+        padding: 3rem 1.25rem 5rem;
+      }
+
+      .pie {
+        border-top: 1px solid var(--borde);
+        padding: 2rem 0;
+        color: var(--texto-tenue);
+        font-size: 0.88rem;
+      }
+
+      @media (max-width: 480px) {
+        .marca__texto {
+          display: none;
+        }
+      }
+    </style>
+  </body>
+</html>

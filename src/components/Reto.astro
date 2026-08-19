@@ -1,0 +1,55 @@
+---
+interface Props {
+  titulo?: string;
+}
+
+const { titulo = 'Reto' } = Astro.props;
+---
+
+<section class="reto">
+  <p class="reto__titulo">
+    <span class="reto__insignia">Reto</span>
+    {titulo !== 'Reto' && <span>{titulo}</span>}
+  </p>
+  <div class="reto__cuerpo">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .reto {
+    margin: 2rem 0;
+    padding: 1.1rem 1.2rem;
+    border: 1px dashed var(--acento);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--acento) 6%, var(--fondo));
+  }
+
+  .reto__titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.4rem;
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+
+  .reto__insignia {
+    background: var(--acento);
+    color: #0b0e14;
+    border-radius: 999px;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .reto__cuerpo :global(p:first-child) {
+    margin-top: 0;
+  }
+
+  .reto__cuerpo :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

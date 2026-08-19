@@ -1,0 +1,52 @@
+---
+titulo: Arrays y objetos
+descripcion: Las dos estructuras con las que se guardan los datos reales, y los métodos map, filter y reduce.
+orden: 5
+nivel: básico
+---
+
+Los datos del mundo real casi nunca son un valor suelto: son **listas de cosas**
+y **cosas con propiedades**. Eso son los arrays y los objetos.
+
+## Arrays
+
+<Ejemplo src="05-arrays.js" titulo="arrays.js" />
+
+Los tres métodos de la parte final merecen que los memorices:
+
+| Método | Qué hace | Devuelve |
+| --- | --- | --- |
+| `map` | Transforma cada elemento | Un array del mismo tamaño |
+| `filter` | Se queda con los que cumplen | Un array más pequeño (o igual) |
+| `reduce` | Resume todo en un valor | Un solo valor |
+
+<Nota tipo="cuidado">
+  Los arrays empiezan a contar en **0**. El primer elemento es `array[0]` y el
+  último es `array[array.length - 1]`.
+</Nota>
+
+## Objetos
+
+<Ejemplo src="05-objetos.js" titulo="objetos.js" />
+
+<Nota tipo="truco">
+  Un array de objetos, recorrido con `filter` y `map`, es literalmente el 80% del
+  código que escribirás en aplicaciones reales: listas de productos, de usuarios,
+  de mensajes...
+</Nota>
+
+<Reto titulo="Tu catálogo">
+  Crea `catalogo.js` con un array de al menos 4 objetos producto, cada uno con
+  `nombre`, `precio` y `stock`.
+
+  Después imprime:
+
+  1. Los nombres de los productos que tengan stock.
+  2. El precio total de todo el catálogo (usando `reduce`).
+  3. Un array nuevo con los precios subidos un 10%.
+</Reto>
+
+---
+
+Con esto ya tienes las bases. El siguiente paso natural es llevar JavaScript al
+navegador y manipular una página web con el DOM.

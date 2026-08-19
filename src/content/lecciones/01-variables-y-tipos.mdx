@@ -1,0 +1,67 @@
+---
+titulo: Variables y tipos de datos
+descripcion: Cómo guardar información en JavaScript con let y const, y qué tipos de valores existen.
+orden: 1
+nivel: básico
+---
+
+Programar es, sobre todo, **guardar datos y transformarlos**. Lo primero es saber
+guardarlos: eso son las variables.
+
+## Preparar el archivo en VSCode
+
+1. Crea una carpeta y ábrela en VSCode (`Archivo → Abrir carpeta`).
+2. Crea un archivo llamado `variables.js`.
+3. Abre la terminal integrada con <code>Ctrl</code> + <code>ñ</code>.
+4. Ejecuta con `node variables.js`.
+
+## let y const
+
+<Ejemplo src="01-variables.js" titulo="variables.js" />
+
+<Nota tipo="truco">
+  Declara todo con `const` por defecto. Si más adelante el programa te obliga a
+  reasignar el valor, entonces lo cambias a `let`. Esto evita muchísimos errores.
+</Nota>
+
+## Qué pasa si reasignas una const
+
+Esto no es un dibujo teórico: es el error exacto que verás en tu terminal.
+
+<Ejemplo src="01-error-const.js" titulo="error.js" />
+
+<Nota tipo="cuidado">
+  Fíjate en `TypeError: Assignment to constant variable`. Leer los errores es
+  media programación. Te dicen **qué** pasó y **en qué línea**.
+</Nota>
+
+## Los tipos de datos
+
+<Ejemplo src="01-tipos.js" titulo="tipos.js" />
+
+| Tipo | Para qué sirve | Ejemplo |
+| --- | --- | --- |
+| `string` | Texto | `'Hola'` |
+| `number` | Números | `42`, `3.14` |
+| `boolean` | Verdadero o falso | `true` |
+| `null` | Vacío a propósito | `null` |
+| `undefined` | Aún sin valor | `undefined` |
+
+<Nota>
+  Las comillas invertidas (la tecla a la izquierda del 1) crean *plantillas de
+  texto*. Dentro puedes insertar variables, y es la forma moderna de unir texto
+  con datos:
+
+```js
+const nombre = 'Ana';
+console.log(`Hola, ${nombre}`); // Hola, Ana
+```
+</Nota>
+
+<Reto titulo="Tu ficha personal">
+  Crea un archivo `ficha.js` con tres constantes: tu nombre, tu edad y si te
+  gusta programar (`true` / `false`). Después imprime una sola frase usando una
+  plantilla de texto, por ejemplo:
+
+  `Me llamo Fernando, tengo 30 años y me gusta programar: true`
+</Reto>

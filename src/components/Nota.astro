@@ -1,0 +1,65 @@
+---
+interface Props {
+  /** tipo de aviso */
+  tipo?: 'info' | 'truco' | 'cuidado';
+  titulo?: string;
+}
+
+const { tipo = 'info', titulo } = Astro.props;
+
+const predeterminados = {
+  info: { icono: 'ℹ️', titulo: 'Nota' },
+  truco: { icono: '💡', titulo: 'Truco' },
+  cuidado: { icono: '⚠️', titulo: 'Cuidado' },
+} as const;
+
+const { icono, titulo: tituloPorDefecto } = predeterminados[tipo];
+---
+
+<aside class:list={['nota', `nota--${tipo}`]}>
+  <p class="nota__titulo">
+    <span aria-hidden="true">{icono}</span>
+    {titulo ?? tituloPorDefecto}
+  </p>
+  <div class="nota__cuerpo">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .nota {
+    margin: 1.8rem 0;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--borde);
+    border-left-width: 3px;
+    border-radius: 8px;
+    background: var(--fondo-suave);
+    font-size: 0.95rem;
+  }
+
+  .nota--info {
+    border-left-color: var(--azul);
+  }
+
+  .nota--truco {
+    border-left-color: var(--verde);
+  }
+
+  .nota--cuidado {
+    border-left-color: var(--rojo);
+  }
+
+  .nota__titulo {
+    margin: 0 0 0.3rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .nota__cuerpo :global(p:first-child) {
+    margin-top: 0;
+  }
+
+  .nota__cuerpo :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

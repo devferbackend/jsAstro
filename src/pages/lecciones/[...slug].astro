@@ -1,0 +1,197 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Ejemplo from '../../components/Ejemplo.astro';
+import Nota from '../../components/Nota.astro';
+import Reto from '../../components/Reto.astro';
+
+export async function getStaticPaths() {
+  const lecciones = (await getCollection('lecciones'))
+    .filter((l) => import.meta.env.DEV || !l.data.borrador)
+    .sort((a, b) => a.data.orden - b.data.orden);
+
+  return lecciones.map((leccion, i) => ({
+    params: { slug: leccion.id },
+    props: {
+      leccion,
+      anterior: lecciones[i - 1] ?? null,
+      siguiente: lecciones[i + 1] ?? null,
+    },
+  }));
+}
+
+const { leccion, anterior, siguiente } = Astro.props;
+const { Content, headings } = await render(leccion);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const indice = headings.filter((h) => h.depth === 2);
+---
+
+<Base titulo={`${leccion.data.titulo} · Bases de JavaScript`} descripcion={leccion.data.descripcion}>
+  <article class="leccion">
+    <a class="volver" href={`${base}/lecciones`}>← Todas las lecciones</a>
+
+    <header class="leccion__cabecera">
+      <p class="leccion__meta">
+        <span class="leccion__numero">Lección {leccion.data.orden}</span>
+        <span class="leccion__nivel">{leccion.data.nivel}</span>
+      </p>
+      <h1>{leccion.data.titulo}</h1>
+      <p class="leccion__descripcion">{leccion.data.descripcion}</p>
+      {leccion.data.borrador && <p class="leccion__borrador">Borrador — no se publicará</p>}
+    </header>
+
+    {
+      indice.length > 1 && (
+        <nav class="indice" aria-label="Contenido de la lección">
+          <p class="indice__titulo">En esta lección</p>
+          <ol>
+            {indice.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    <div class="leccion__cuerpo">
+      <Content components={{ Ejemplo, Nota, Reto }} />
+    </div>
+
+    <nav class="paginacion" aria-label="Navegación entre lecciones">
+      {
+        anterior ? (
+          <a class="paginacion__enlace" href={`${base}/lecciones/${anterior.id}`}>
+            <span>← Anterior</span>
+            <strong>{anterior.data.titulo}</strong>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        siguiente && (
+          <a
+            class="paginacion__enlace paginacion__enlace--siguiente"
+            href={`${base}/lecciones/${siguiente.id}`}
+          >
+            <span>Siguiente →</span>
+            <strong>{siguiente.data.titulo}</strong>
+          </a>
+        )
+      }
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .volver {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: var(--texto-tenue);
+    font-size: 0.9rem;
+  }
+
+  .leccion__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .leccion__numero {
+    color: var(--acento);
+    font-family: var(--fuente-mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .leccion__nivel {
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    padding: 0.05rem 0.6rem;
+    color: var(--texto-tenue);
+  }
+
+  .leccion__descripcion {
+    margin: 0.6rem 0 0;
+    color: var(--texto-tenue);
+    font-size: 1.05rem;
+  }
+
+  .leccion__borrador {
+    color: var(--rojo);
+    font-size: 0.85rem;
+  }
+
+  .leccion__cabecera {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .indice {
+    margin: 1.8rem 0;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: var(--fondo-suave);
+    font-size: 0.92rem;
+  }
+
+  .indice__titulo {
+    margin: 0 0 0.4rem;
+    color: var(--texto-tenue);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .indice ol {
+    margin: 0;
+  }
+
+  .leccion__cuerpo :global(h2) {
+    scroll-margin-top: 80px;
+  }
+
+  .paginacion {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--borde);
+  }
+
+  .paginacion__enlace {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    max-width: 48%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    color: var(--texto);
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .paginacion__enlace:hover {
+    border-color: var(--acento);
+    text-decoration: none;
+  }
+
+  .paginacion__enlace span {
+    color: var(--texto-tenue);
+    font-size: 0.8rem;
+  }
+
+  .paginacion__enlace--siguiente {
+    text-align: right;
+    margin-left: auto;
+  }
+</style>

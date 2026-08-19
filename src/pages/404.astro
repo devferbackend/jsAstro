@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Base titulo="Página no encontrada">
+  <h1>404</h1>
+  <p>Esta página no existe. Puede que la lección se haya movido o renombrado.</p>
+  <p>
+    <a href={`${base}/lecciones`}>← Volver a las lecciones</a>
+  </p>
+</Base>

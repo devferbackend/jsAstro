@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const lecciones = (await getCollection('lecciones'))
+  .filter((l) => import.meta.env.DEV || !l.data.borrador)
+  .sort((a, b) => a.data.orden - b.data.orden);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Base
+  titulo="Lecciones · Bases de JavaScript"
+  descripcion="Ruta completa para aprender JavaScript desde cero, paso a paso."
+>
+  <h1>Lecciones</h1>
+  <p class="intro">
+    Sigue el orden de arriba abajo. Cada lección trae ejemplos que puedes copiar
+    en VSCode y ejecutar con <code>node archivo.js</code>.
+  </p>
+
+  <ol class="lista">
+    {
+      lecciones.map((leccion) => (
+        <li>
+          <a class="tarjeta" href={`${base}/lecciones/${leccion.id}`}>
+            <span class="tarjeta__numero">
+              {String(leccion.data.orden).padStart(2, '0')}
+            </span>
+            <span class="tarjeta__texto">
+              <strong>
+                {leccion.data.titulo}
+                {leccion.data.borrador && <em class="tarjeta__borrador">borrador</em>}
+              </strong>
+              <span class="tarjeta__descripcion">{leccion.data.descripcion}</span>
+            </span>
+            <span class="tarjeta__flecha" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+
+  {
+    lecciones.length === 0 && (
+      <p class="vacio">
+        Todavía no hay lecciones. Crea tu primer archivo en{' '}
+        <code>src/content/lecciones/</code>.
+      </p>
+    )
+  }
+</Base>
+
+<style>
+  .intro {
+    color: var(--texto-tenue);
+    max-width: 40rem;
+  }
+
+  .lista {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .tarjeta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background: var(--fondo-suave);
+    color: var(--texto);
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .tarjeta:hover {
+    border-color: var(--acento);
+    transform: translateX(3px);
+    text-decoration: none;
+  }
+
+  .tarjeta__numero {
+    font-family: var(--fuente-mono);
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--acento);
+  }
+
+  .tarjeta__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    flex: 1;
+  }
+
+  .tarjeta__descripcion {
+    color: var(--texto-tenue);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .tarjeta__borrador {
+    margin-left: 0.5rem;
+    color: var(--rojo);
+    font-size: 0.75rem;
+    font-style: normal;
+  }
+
+  .tarjeta__flecha {
+    color: var(--texto-tenue);
+  }
+
+  .vacio {
+    color: var(--texto-tenue);
+  }
+</style>

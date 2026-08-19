@@ -1,0 +1,47 @@
+---
+titulo: Bucles
+descripcion: Repetir instrucciones sin copiar y pegar, con for, while y for...of.
+orden: 3
+nivel: básico
+---
+
+Si te encuentras copiando y pegando la misma línea varias veces, necesitas un
+bucle.
+
+## El bucle for
+
+<Ejemplo src="03-for.js" titulo="bucles.js" />
+
+Las tres partes del `for`:
+
+```js
+for (let i = 1; i <= 5; i++) {
+//   ↑ inicio   ↑ sigue?  ↑ paso
+}
+```
+
+## while y for...of
+
+<Ejemplo src="03-while.js" titulo="while.js" />
+
+<Nota tipo="cuidado">
+  Si olvidas cambiar la variable de la condición (aquí `vidas--`), el bucle no
+  termina nunca y el programa se queda colgado. Si te pasa, corta la ejecución
+  en la terminal con <code>Ctrl</code> + <code>C</code>.
+</Nota>
+
+<Nota tipo="truco">
+  Para recorrer listas, `for...of` es más legible que el `for` clásico. Reserva
+  el `for` con contador para cuando necesites de verdad el número de la vuelta.
+</Nota>
+
+<Reto titulo="FizzBuzz">
+  El ejercicio clásico. Recorre los números del 1 al 30 e imprime:
+
+  - `Fizz` si el número es múltiplo de 3
+  - `Buzz` si es múltiplo de 5
+  - `FizzBuzz` si es múltiplo de ambos
+  - el número, en cualquier otro caso
+
+  Pista: el operador `%` te dice el resto de una división.
+</Reto>

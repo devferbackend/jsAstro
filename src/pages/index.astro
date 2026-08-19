@@ -1,0 +1,162 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Ejemplo from '../components/Ejemplo.astro';
+
+const lecciones = (await getCollection('lecciones'))
+  .filter((l) => import.meta.env.DEV || !l.data.borrador)
+  .sort((a, b) => a.data.orden - b.data.orden);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const primera = lecciones[0];
+---
+
+<Base titulo="Bases de JavaScript — aprende programando">
+  <section class="hero">
+    <p class="hero__etiqueta">Curso gratuito · desde cero</p>
+    <h1>
+      Aprende las bases de <span class="hero__js">JavaScript</span> escribiendo
+      código de verdad.
+    </h1>
+    <p class="hero__texto">
+      Nada de teoría suelta: cada ejemplo de este sitio es un archivo
+      <code>.js</code> real que se ejecuta con Node y del que ves la salida
+      exacta. Ábrelo en VSCode, cámbialo y compáralo.
+    </p>
+    <div class="hero__acciones">
+      {
+        primera && (
+          <a class="boton" href={`${base}/lecciones/${primera.id}`}>
+            Empezar por la lección 1
+          </a>
+        )
+      }
+      <a class="boton boton--secundario" href={`${base}/lecciones`}>
+        Ver todas las lecciones
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Así se ve una lección</h2>
+    <p>
+      Escribes el código en VSCode, lo guardas en el proyecto, y aquí aparece el
+      código junto a lo que imprime al ejecutarse:
+    </p>
+    <Ejemplo src="00-bienvenida.js" titulo="hola-mundo.js" />
+  </section>
+
+  <section>
+    <h2>Qué necesitas</h2>
+    <ol class="pasos">
+      <li>
+        <strong>VSCode</strong> — el editor donde escribirás el código.
+        <a href="https://code.visualstudio.com/">Descargar</a>
+      </li>
+      <li>
+        <strong>Node.js</strong> — permite ejecutar JavaScript fuera del
+        navegador. <a href="https://nodejs.org/">Descargar</a>
+      </li>
+      <li>
+        <strong>La terminal integrada de VSCode</strong> — con
+        <code>Ctrl</code> + <code>ñ</code> (o <code>Ctrl</code> + <code>`</code>)
+        la abres, y ejecutas tu archivo con <code>node mi-archivo.js</code>.
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>El temario</h2>
+    <ol class="temario">
+      {
+        lecciones.map((leccion) => (
+          <li>
+            <a href={`${base}/lecciones/${leccion.id}`}>{leccion.data.titulo}</a>
+            <span>{leccion.data.descripcion}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 1rem 0 2rem;
+  }
+
+  .hero__etiqueta {
+    margin: 0;
+    color: var(--acento);
+    font-family: var(--fuente-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .hero h1 {
+    margin: 0.6rem 0 0;
+    font-size: clamp(2rem, 6vw, 3.1rem);
+  }
+
+  .hero__js {
+    color: var(--acento);
+  }
+
+  .hero__texto {
+    max-width: 38rem;
+    color: var(--texto-tenue);
+    font-size: 1.08rem;
+  }
+
+  .hero__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.8rem;
+  }
+
+  .boton {
+    display: inline-block;
+    padding: 0.65rem 1.3rem;
+    border: 1px solid var(--acento);
+    border-radius: 8px;
+    background: var(--acento);
+    color: #0b0e14;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+
+  .boton:hover {
+    background: var(--acento-suave);
+    text-decoration: none;
+  }
+
+  .boton--secundario {
+    background: transparent;
+    border-color: var(--borde);
+    color: var(--texto);
+  }
+
+  .boton--secundario:hover {
+    background: var(--fondo-suave);
+    border-color: var(--texto-tenue);
+  }
+
+  .pasos li {
+    margin: 0.7rem 0;
+  }
+
+  .temario {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.4rem;
+  }
+
+  .temario li span {
+    display: block;
+    color: var(--texto-tenue);
+    font-size: 0.9rem;
+  }
+</style>
